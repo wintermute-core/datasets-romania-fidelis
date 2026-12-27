@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "last_update": "2026-12-26T21:33:51Z",
+  "program": "fidelis",
+  "records": {
+    "issues": 245,
+    "payments": 1142
+  },
+  "latest_offer_month": "2026-12",
+  "files": {
+    "data/issues.json": {
+      "records": 245,
+      "bytes": 787305,
+      "sha256": "f2d9f36c29e7fa8395a5174aa561f7d128277682fb00544bd5a09ce6c1df3976"
+    }
+  }
+}

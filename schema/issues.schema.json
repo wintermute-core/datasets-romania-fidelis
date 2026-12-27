@@ -1,0 +1,506 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Romanian FIDELIS government bond issues",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "last_update",
+    "country",
+    "issuer",
+    "program",
+    "workbook_url",
+    "count",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "description": "Version of this schema. It changes when a field is removed, renamed or gets a different meaning."
+    },
+    "last_update": {
+      "type": "string",
+      "description": "UTC time of the collection that last changed the data, ISO 8601.",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "country": {
+      "const": "RO"
+    },
+    "issuer": {
+      "const": "Ministry of Finance of Romania"
+    },
+    "program": {
+      "const": "fidelis"
+    },
+    "workbook_url": {
+      "type": "string",
+      "description": "Ministry workbook with the amounts.",
+      "pattern": "^https?://"
+    },
+    "count": {
+      "type": "integer",
+      "description": "Number of records.",
+      "minimum": 1
+    },
+    "records": {
+      "type": "array",
+      "description": "One record for each issue.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "currency",
+          "rate_percent",
+          "term_years",
+          "offer_month",
+          "subscription_start",
+          "subscription_end",
+          "issue_date",
+          "maturity_date",
+          "amount_subscribed",
+          "subscriptions",
+          "terms_available",
+          "isin",
+          "cfi",
+          "coupon_frequency",
+          "nominal_value",
+          "issue_price_percent",
+          "donor_only",
+          "donor_document_valid_from",
+          "donor_document_valid_to",
+          "allocation_date",
+          "transaction_date",
+          "settlement_date",
+          "accrual_start_date",
+          "listing_date",
+          "listing",
+          "paying_agent",
+          "settlement_system",
+          "payments",
+          "workbook_rows",
+          "documents",
+          "source_disagreements",
+          "source_errors"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "BVB symbol, unique.",
+            "pattern": "^R\\d{4}[A-Z]{1,2}$"
+          },
+          "currency": {
+            "enum": [
+              "RON",
+              "EUR"
+            ],
+            "description": "Currency of the issue."
+          },
+          "rate_percent": {
+            "type": "number",
+            "description": "Fixed annual interest rate in percent. 6.5 means 6.5% a year.",
+            "exclusiveMinimum": 0,
+            "maximum": 30
+          },
+          "term_years": {
+            "type": "integer",
+            "description": "Term in years.",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "offer_month": {
+            "type": "string",
+            "description": "Month of the offer, YYYY-MM.",
+            "pattern": "^\\d{4}-\\d{2}$"
+          },
+          "subscription_start": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "First day of the subscription period.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "subscription_end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last day of the subscription period.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "issue_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Issue date.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "maturity_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Maturity date.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "amount_subscribed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Amount sold, in the currency of the issue. Null until the Ministry publishes it.",
+            "minimum": 0
+          },
+          "subscriptions": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Number of subscriptions. Null until the Ministry publishes it.",
+            "minimum": 0
+          },
+          "terms_available": {
+            "type": "boolean",
+            "description": "False when the Ministry published only the workbook row, and no dates."
+          },
+          "isin": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISIN.",
+            "pattern": "^RO[A-Z0-9]{9}\\d$"
+          },
+          "cfi": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "CFI code (ISO 10962).",
+            "pattern": "^[A-Z]{6}$"
+          },
+          "coupon_frequency": {
+            "enum": [
+              "annual",
+              null
+            ],
+            "description": "How frequently the issue pays interest."
+          },
+          "nominal_value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Nominal value of one bond, in the currency of the issue.",
+            "exclusiveMinimum": 0
+          },
+          "issue_price_percent": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Issue price in percent of the nominal value.",
+            "exclusiveMinimum": 0
+          },
+          "donor_only": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "True when only blood donors could subscribe. Null when the document does not state it."
+          },
+          "donor_document_valid_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Earliest date of an accepted blood donation document.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "donor_document_valid_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Latest date of an accepted blood donation document.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "allocation_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Allocation date.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "transaction_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Date of the primary transaction.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "settlement_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Settlement date of the primary offer.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "accrual_start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "First day of interest.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "listing_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Planned first day on the exchange.",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "listing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Exchange that lists the issue."
+          },
+          "paying_agent": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Institution that makes the payments."
+          },
+          "settlement_system": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Settlement system."
+          },
+          "payments": {
+            "type": "array",
+            "description": "Payment schedule: each coupon and the principal, in date order.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "number",
+                "payment_date",
+                "period_from",
+                "period_to",
+                "record_date"
+              ],
+              "properties": {
+                "type": {
+                  "enum": [
+                    "coupon",
+                    "principal"
+                  ],
+                  "description": "coupon = interest, principal = repayment of the nominal value."
+                },
+                "number": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Number of the coupon, from 1. Null for the principal.",
+                  "minimum": 1
+                },
+                "payment_date": {
+                  "type": "string",
+                  "description": "Payment date from the Ministry documents.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "period_from": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "First day of the interest period.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "period_to": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Last day of the interest period.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                },
+                "record_date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The holder on this date gets the payment.",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                }
+              }
+            }
+          },
+          "workbook_rows": {
+            "type": "array",
+            "description": "The rows of the Ministry workbook for this issue.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "offer_month",
+                "rate_percent",
+                "term_years",
+                "amount_subscribed",
+                "subscriptions"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "Code as the workbook prints it. It can be wrong."
+                },
+                "offer_month": {
+                  "type": "string",
+                  "description": "Month in the workbook.",
+                  "pattern": "^\\d{4}-\\d{2}$"
+                },
+                "rate_percent": {
+                  "type": "number",
+                  "description": "Rate in the workbook."
+                },
+                "term_years": {
+                  "type": "integer",
+                  "description": "Term in the workbook."
+                },
+                "amount_subscribed": {
+                  "type": "integer",
+                  "description": "Amount sold."
+                },
+                "subscriptions": {
+                  "type": "integer",
+                  "description": "Number of subscriptions."
+                }
+              }
+            }
+          },
+          "documents": {
+            "type": "array",
+            "description": "Ministry documents with the terms.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "title",
+                "order_number",
+                "order_year",
+                "url"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "description": "Kind of document, for example final_terms, prospectus or payment_dates."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "Title from the Ministry, in Romanian."
+                },
+                "order_number": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Number of the ministerial order."
+                },
+                "order_year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "Year of the ministerial order."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "Document on the site of the Ministry.",
+                  "pattern": "^https?://"
+                }
+              }
+            }
+          },
+          "source_disagreements": {
+            "type": "array",
+            "description": "Values that differ between two Ministry documents.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field",
+                "used",
+                "other",
+                "other_url"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Field with different values."
+                },
+                "used": {
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "description": "Value in this dataset."
+                },
+                "other": {
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "description": "Value in the other document."
+                },
+                "other_url": {
+                  "type": "string",
+                  "description": "The other document.",
+                  "pattern": "^https?://"
+                }
+              }
+            }
+          },
+          "source_errors": {
+            "type": "array",
+            "description": "Known errors in the Ministry documents.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "problem",
+                "reason"
+              ],
+              "properties": {
+                "problem": {
+                  "type": "string",
+                  "description": "Short name of the error."
+                },
+                "reason": {
+                  "type": "string",
+                  "description": "Explanation. MF is the Ministry of Finance."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
